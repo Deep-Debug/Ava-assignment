@@ -1,0 +1,24 @@
+sqlite: &sqlite
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  timeout: 5000
+
+development:
+  <<: *sqlite
+  database: storage/development.sqlite3
+
+test:
+  <<: *sqlite
+  database: storage/test.sqlite3
+
+production:
+  <% if ENV["DATABASE_URL"] %>
+  adapter: postgresql
+  encoding: unicode
+  url: <%= ENV["DATABASE_URL"] %>
+  <% else %>
+  adapter: sqlite3
+  database: storage/production.sqlite3
+  timeout: 5000
+  <% end %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>

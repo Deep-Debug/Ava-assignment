@@ -1,0 +1,64 @@
+<div class="actions-row">
+  <%= link_to "Back to migrations", root_path, class: "back-link" %>
+  <%= link_to "View patients table", patients_path, class: "button-link" %>
+  <%= button_to "Empty patients table",
+                destroy_all_patients_path,
+                method: :delete,
+                class: "danger-button",
+                form: { data: { turbo_confirm: "Delete all patients from the patients table?" } } %>
+</div>
+
+<section class="panel">
+  <div class="report-heading">
+    <div>
+      <h2><%= @migration_run.filename %></h2>
+      <p class="muted">
+        Status: <%= @migration_run.status %>
+        <% if @migration_run.completed_at.present? %>
+          - Completed <%= l(@migration_run.completed_at, format: :short) %>
+        <% end %>
+      </p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div><strong><%= @migration_run.total_rows %></strong><span>Total rows</span></div>
+    <div><strong><%= @migration_run.imported_count %></strong><span>Imported</span></div>
+    <div><strong><%= @migration_run.created_count %></strong><span>Created</span></div>
+    <div><strong><%= @migration_run.updated_count %></strong><span>Updated</span></div>
+    <div><strong><%= @migration_run.unchanged_count %></strong><span>Unchanged</span></div>
+    <div><strong><%= @migration_run.skipped_count %></strong><span>Skipped</span></div>
+    <div><strong><%= @migration_run.rows_with_warnings_count %></strong><span>Warnings</span></div>
+    <div><strong><%= @migration_run.duplicate_key_count %></strong><span>Duplicate keys</span></div>
+    <div><strong><%= @migration_run.duration_ms || 0 %> ms</strong><span>Duration</span></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Row Audit</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>CSV row</th>
+        <th>Status</th>
+        <th>Action</th>
+        <th>Patient key</th>
+        <th>Warnings</th>
+        <th>Errors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @rows.each do |row| %>
+        <tr>
+          <td><%= row.row_number %></td>
+          <td><span class="status"><%= row.status %></span></td>
+          <td><%= row.action %></td>
+          <td><%= [row.health_identifier, row.health_identifier_province].compact.join(" / ") %></td>
+          <td><%= Array(row.warnings).join("; ") %></td>
+          <td><%= Array(row.error_messages).join("; ") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>

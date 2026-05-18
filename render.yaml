@@ -1,0 +1,27 @@
+databases:
+  - name: ava-patient-migration-db
+    databaseName: ava_patient_migration
+    user: ava_patient_migration
+
+services:
+  - type: web
+    name: ava-patient-migration
+    runtime: ruby
+    plan: free
+    buildCommand: ./bin/render-build.sh
+    startCommand: bundle exec puma -C config/puma.rb
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ava-patient-migration-db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: true
+      - key: RAILS_LOG_TO_STDOUT
+        value: true
+      - key: SECRET_KEY_BASE_DUMMY
+        value: true

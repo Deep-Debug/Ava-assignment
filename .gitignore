@@ -1,0 +1,12 @@
+/.bundle
+/log/*
+/storage/*
+/tmp/*
+
+!/log/.keep
+!/storage/.keep
+!/tmp/.keep
+
+.env
+*.sqlite3
+*.sqlite3-*

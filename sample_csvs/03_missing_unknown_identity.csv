@@ -1,0 +1,6 @@
+health identifier,health identifier province,first name,last name,middle name,phone,email,address 1,address 2,address province,address city,address postal code,date of birth,sex
+unknown,Alberta,John,Doe,,416-555-1111,john.doe@example.com,1 Unknown St,,AB,Calgary,T2P1M9,1980-01-01,M
+UNKOWN,AB,Jane,Doe,,416-555-1112,jane.doe@example.com,2 Unknown St,,AB,Calgary,T2P1M9,1981-01-01,F
+,BC,Missing,Identifier,,604-555-1113,missing.id@example.com,3 Unknown St,,BC,Vancouver,V6B1A4,1982-01-01,F
+3004,,Missing,Province,,403-555-1114,missing.province@example.com,4 Unknown St,,AB,Edmonton,T5J0N3,1983-01-01,M
+3005,Narnia,Bad,Province,,403-555-1115,bad.province@example.com,5 Unknown St,,AB,Edmonton,T5J0N3,1984-01-01,M

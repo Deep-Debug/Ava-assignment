@@ -1,0 +1,6 @@
+health identifier,health identifier province,first name,last name,middle name,phone,email,address 1,address 2,address province,address city,address postal code,date of birth,sex
+4001,Alberta,Emma,Wilson,,403-555-4001,emma.old@example.com,1 First Ave,,AB,Calgary,T2P1M9,1991-03-03,F
+4002,AB,Oliver,Smith,,403-555-4002,oliver.smith@example.com,2 First Ave,,Alberta,Edmonton,T5J0N3,1992-04-04,M
+4001,AB,Emma,Wilson,Marie,403-555-4999,emma.new@example.com,99 Updated Ave,Suite 9,Alberta,Calgary,T2P 1M9,1991-03-03,F
+4003,British Columbia,Mia,Davis,,604-555-4003,mia.davis@example.com,3 First Ave,,BC,Vancouver,V6B1A4,1993-05-05,F
+4003,BC,Mia,Davies,,604-555-4004,mia.davies@example.com,4 Changed Ave,,British Columbia,Victoria,V8W1P6,1993-05-05,F

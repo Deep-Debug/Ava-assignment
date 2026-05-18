@@ -1,0 +1,5 @@
+health identifier,health identifier province,first name,last name,middle name,phone,email,address 1,address 2,address province,address city,address postal code,date of birth,sex
+1001,Alberta,amelia,nguyen,rose,403-555-0101,AMELIA.NGUYEN@example.com,100 River Rd,Unit 12,AB,calgary,T2P 1M9,1988-04-12,F
+1002,BC,Noah,O'Connor,,1-604-555-0102,noah.oconnor@example.com,22 Cedar St,,British Columbia,Vancouver,V6B 1A4,1979-11-30,M
+1003,Ontario,Sofia,Martinez,Elena,416.555.0103,sofia.martinez@example.com,9 Lake Shore Blvd,Apt 4,ON,Toronto,M5V2T6,1995-02-07,F
+1004,SK,Liam,Patel,,306 555 0104,liam.patel@example.com,44 Prairie Ave,,Saskatchewan,Saskatoon,S7K 3J7,2001-09-21,M

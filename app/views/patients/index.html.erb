@@ -1,0 +1,60 @@
+<div class="actions-row">
+  <%= link_to "Back to migrations", root_path, class: "back-link" %>
+  <%= button_to "Empty patients table",
+                destroy_all_patients_path,
+                method: :delete,
+                class: "danger-button",
+                form: { data: { turbo_confirm: "Delete all patients from the patients table?" } } %>
+</div>
+
+<section class="panel">
+  <div class="table-heading">
+    <div>
+      <h2>Patients Table</h2>
+      <p class="muted"><%= pluralize(@patients.count, "patient") %> currently stored in the canonical patients table.</p>
+    </div>
+  </div>
+
+  <% if @patients.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Health ID</th>
+          <th>Province</th>
+          <th>Name</th>
+          <th>DOB</th>
+          <th>Sex</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Last migration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @patients.each do |patient| %>
+          <tr>
+            <td><%= patient.health_identifier %></td>
+            <td><%= patient.health_identifier_province %></td>
+            <td><%= patient.display_name.presence || "-" %></td>
+            <td><%= patient.date_of_birth || "-" %></td>
+            <td><%= patient.sex || "-" %></td>
+            <td><%= patient.email || "-" %></td>
+            <td><%= patient.phone || "-" %></td>
+            <td>
+              <%= [
+                patient.address_line_1,
+                patient.address_line_2,
+                patient.address_city,
+                patient.address_province,
+                patient.address_postal_code
+              ].compact_blank.join(", ").presence || "-" %>
+            </td>
+            <td><%= patient.last_migration_run_id || "-" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="muted">No patients have been imported yet.</p>
+  <% end %>
+</section>

@@ -1,0 +1,55 @@
+<section class="panel">
+  <div class="actions-row">
+    <%= link_to "View patients table", patients_path, class: "button-link" %>
+    <%= button_to "Empty patients table",
+                  destroy_all_patients_path,
+                  method: :delete,
+                  class: "danger-button",
+                  form: { data: { turbo_confirm: "Delete all patients from the patients table?" } } %>
+  </div>
+
+  <h2>Start Migration</h2>
+  <p class="muted">Upload CSV to import or rerun a migration.</p>
+
+  <%= form_with url: migration_runs_path, multipart: true, class: "upload-form" do %>
+    <%= file_field_tag :csv_file, accept: ".csv,text/csv", required: true %>
+    <%= submit_tag "Start migration" %>
+  <% end %>
+</section>
+
+<section class="panel">
+  <h2>Migration History</h2>
+
+  <% if @migration_runs.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Status</th>
+          <th>Rows</th>
+          <th>Imported</th>
+          <th>Skipped</th>
+          <th>Warnings</th>
+          <th>Duration</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @migration_runs.each do |run| %>
+          <tr>
+            <td><%= run.filename %></td>
+            <td><span class="status"><%= run.status %></span></td>
+            <td><%= run.total_rows %></td>
+            <td><%= run.imported_count %></td>
+            <td><%= run.skipped_count %></td>
+            <td><%= run.rows_with_warnings_count %></td>
+            <td><%= run.duration_ms ? "#{run.duration_ms} ms" : "-" %></td>
+            <td><%= link_to "View report", migration_run_path(run) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="muted">No migrations have been run yet.</p>
+  <% end %>
+</section>

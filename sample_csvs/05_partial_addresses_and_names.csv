@@ -1,0 +1,6 @@
+health identifier,health identifier province,first name,last name,middle name,phone,email,address 1,address 2,address province,address city,address postal code,date of birth,sex
+5001,AB,mARY aNNE,o'NEIL,jo,403-555-5001,mary.oneil@example.com,,,AB,calgary,,1986-12-12,F
+5002,Alberta,  benjamin  ,  miller  ,  alex  ,403-555-5002,benjamin.miller@example.com,77 Oak St,,Alberta,  edmonton  ,T5J 0N3,1987-10-10,M
+5003,BC,Chloe,UNKNOWN,,604-555-5003,chloe@example.com,88 Pine St,,BC,Vancouver,V6B1A4,1988-09-09,F
+5004,ON,NULL,Roberts,,416-555-5004,null.name@example.com,99 King St,,Ontario,Toronto,M5H2N2,1989-08-08,F
+5005,SK,Ethan,Moore,,306-555-5005,ethan.moore@example.com,,,Saskatchewan,Saskatoon,,1990-07-07,M

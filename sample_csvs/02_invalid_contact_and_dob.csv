@@ -1,0 +1,5 @@
+health identifier,health identifier province,first name,last name,middle name,phone,email,address 1,address 2,address province,address city,address postal code,date of birth,sex
+2001,Alberta,Grace,Lee,,555,grace.lee.example.com,10 Main St,,AB,Calgary,T2P1M9,1990-13-01,F
+2002,AB,Henry,Wong,,123456,henry@@example.com,11 Main St,,Alberta,Edmonton,T5J 0N3,1984-02-31,M
+2003,British Columbia,Ava,Chen,,604-555-0199,ava.chen@example,12 Main St,,BC,Victoria,V8W1P6,not-a-date,F
+2004,Ontario,Lucas,Brown,,1-416-555-0123,lucas.brown@example.com,13 Main St,,ON,Toronto,M5H 2N2,1975-06-15,X
